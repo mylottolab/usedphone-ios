@@ -86,7 +86,7 @@ if 'CODE_SIGN_ENTITLEMENTS' not in s:
     s = s.replace(key, key + '\t\t\t\tCODE_SIGN_ENTITLEMENTS = App/App.entitlements;\n')
 s = s.replace('TARGETED_DEVICE_FAMILY = "1,2";', 'TARGETED_DEVICE_FAMILY = 1;')
 # 🔴 2026-10-18 — 앱 버전(App Store 에 보이는 번호). 1.0 심사 통과 뒤 첫 업데이트 = 1.1
-APP_VERSION = '1.3'   # 🔴 2026-12-24 와파 1.3 — 단톡방 방 이용권 앱 결제(비갱신 구독 상품을 새 버전과 함께 심사) · 앱 코드는 1.2 와 같음
+APP_VERSION = '1.3'   # 🌱 중고폰 부활 첫 심사 1.3 (2) · 2026-12-26 — 다음 버전은 1.4
 s = re.sub(r'MARKETING_VERSION = [^;]+;', 'MARKETING_VERSION = ' + APP_VERSION + ';', s)
 # 🔴 2026-11-21 소리 없는 벨소리(silence.caf) — 「진동만 · 소리 없음」 때 CallKit 이 씀. 앱 묶음(Resources)에 넣습니다.
 #    capacitor.config.json 이 들어간 자리 네 곳을 본떠 한 줄씩 더합니다. 못 찾으면 건너뜀(그때는 기본 벨소리로 울림).
